@@ -24,13 +24,11 @@ The most effective approach: show AI the relevant function and say:
 
 import bpy
 import math
-import mathutils
 
 # ─── GLOBAL CONSTANTS ─────────────────────────────────────────────────────────
 # Put all tunable values here so you can change them in one place.
 # AI tip: "Define a constant at the top for [size / color / count]."
 
-GLOBAL_SCALE   = 1.0
 # Example color — RGBA in sRGB space (0–1), converted to linear below
 COLOR_PRIMARY  = (0.2, 0.5, 0.9, 1.0)
 COLOR_SECONDARY = (0.9, 0.9, 0.9, 1.0)
