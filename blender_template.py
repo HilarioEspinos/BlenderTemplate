@@ -192,7 +192,7 @@ def create_example_cylinder(location=(0, 0, 0), radius=0.5, depth=2.0):
     mat = bpy.data.materials.get("Glass")
     if mat:
         obj.data.materials.append(mat)
-    bpy.ops.object.shade_smooth()
+    bpy.ops.object.shade_smooth_by_angle(angle=30 * (3.14159 / 180))
     return obj
 
 
