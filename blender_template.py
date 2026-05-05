@@ -198,6 +198,26 @@ def create_example_cylinder(location=(0, 0, 0), radius=0.5, depth=2.0):
 
 # TODO: replace the examples above with your own object functions
 
+# ─── MAIN ASSEMBLY ────────────────────────────────────────────────────────────
+# Place your objects here and set their final positions.
+# AI tip: "Assemble these parts in build_device(): [X] should sit on top of
+#          [Y], centered, with a 0.1 unit gap."
+
+def build_device():
+    # Background
+    base = create_base_plane(location=(0, 0, -3), size=20)
+
+    # Main part
+    body = create_example_cylinder(location=(0, 0, 0), radius=0.5, depth=2.0)
+
+    # Adjust positions after creation
+    body.location.z = 1.0
+
+    # Parenting example (child follows parent's transforms):
+    # child_obj.parent = parent_obj
+
+    # TODO: replace with your own assembly
+
 
 # ─── RENDER QUALITY ───────────────────────────────────────────────────────────
 # Call with final=False while iterating (fast), final=True for publication.
@@ -234,28 +254,6 @@ def set_render_quality(final=True):
     # Extra light bounces — important for glass and refractive materials
     if hasattr(c, "max_bounces"):          c.max_bounces          = 12
     if hasattr(c, "transmission_bounces"): c.transmission_bounces = 12
-
-
-# ─── MAIN ASSEMBLY ────────────────────────────────────────────────────────────
-# Place your objects here and set their final positions.
-# AI tip: "Assemble these parts in build_device(): [X] should sit on top of
-#          [Y], centered, with a 0.1 unit gap."
-
-def build_device():
-    # Background
-    base = create_base_plane(location=(0, 0, -3), size=20)
-
-    # Main part
-    body = create_example_cylinder(location=(0, 0, 0), radius=0.5, depth=2.0)
-
-    # Adjust positions after creation
-    body.location.z = 1.0
-
-    # Parenting example (child follows parent's transforms):
-    # child_obj.parent = parent_obj
-
-    # TODO: replace with your own assembly
-
 
 # ─── RUN ──────────────────────────────────────────────────────────────────────
 clear_scene()
