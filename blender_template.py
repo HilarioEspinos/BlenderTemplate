@@ -49,12 +49,23 @@ def rgba_srgb_to_linear(rgba):
 # ─── SCENE MANAGEMENT ─────────────────────────────────────────────────────────
 
 def clear_scene():
-    """Delete all objects and orphaned materials from the scene."""
-    bpy.ops.object.select_all(action='SELECT')
-    bpy.ops.object.delete()
-    for m in list(bpy.data.materials):
-        if m.users == 0:
-            bpy.data.materials.remove(m)
+    # Delete all objects without needing a viewport context
+    for obj in list(bpy.data.objects):
+        bpy.data.objects.remove(obj, do_unlink=True)
+
+    # Delete orphaned meshes, curves, lights, cameras, etc.
+    for block in list(bpy.data.meshes):
+        if block.users == 0:
+            bpy.data.meshes.remove(block)
+    for block in list(bpy.data.lights):
+        if block.users == 0:
+            bpy.data.lights.remove(block)
+    for block in list(bpy.data.cameras):
+        if block.users == 0:
+            bpy.data.cameras.remove(block)
+    for block in list(bpy.data.materials):
+        if block.users == 0:
+            bpy.data.materials.remove(block)
 
 def get_or_create_material(name: str) -> bpy.types.Material:
     """Return an existing material by name, or create a new one."""
