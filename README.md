@@ -13,7 +13,7 @@ Plantilla para crear renders 3D en Blender usando Python, diseñada para investi
 ## Cómo usar la plantilla
 
 1. Abre Blender y ve a la pestaña **Scripting** en la barra superior
-2. Pega el contenido del archivo `blender_render_template.py` en el editor de texto
+2. Pega el contenido del archivo `blender_template.py` en el editor de texto
 3. Rellena las secciones que necesites (o pídele a una IA que lo haga)
 4. Pulsa **Run Script**
 5. Para renderizar, usa **Render → Render Image** (F12), o descomenta las líneas de render al final del script
