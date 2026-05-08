@@ -34,7 +34,7 @@ COLOR_PRIMARY  = (0.2, 0.5, 0.9, 1.0)
 COLOR_SECONDARY = (0.9, 0.9, 0.9, 1.0)
 
 
-# ─── COLOR HELPERS ────────────────────────────────────────────────────────────
+# ─── HELPERS ────────────────────────────────────────────────────────────
 # Blender's shader nodes expect linear color values, not sRGB.
 # Always pass sRGB colors through rgba_srgb_to_linear() before using them.
 
@@ -45,6 +45,13 @@ def rgba_srgb_to_linear(rgba):
     r, g, b, a = rgba
     return (srgb_to_linear(r), srgb_to_linear(g), srgb_to_linear(b), a)
 
+def get_or_create_material(name: str) -> bpy.types.Material:
+    """Return an existing material by name, or create a new one."""
+    mat = bpy.data.materials.get(name)
+    if mat is None:
+        mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    return mat
 
 # ─── SCENE MANAGEMENT ─────────────────────────────────────────────────────────
 
@@ -66,14 +73,6 @@ def clear_scene():
     for block in list(bpy.data.materials):
         if block.users == 0:
             bpy.data.materials.remove(block)
-
-def get_or_create_material(name: str) -> bpy.types.Material:
-    """Return an existing material by name, or create a new one."""
-    mat = bpy.data.materials.get(name)
-    if mat is None:
-        mat = bpy.data.materials.new(name)
-    mat.use_nodes = True
-    return mat
 
 
 # ─── ENVIRONMENT SETUP ────────────────────────────────────────────────────────
@@ -265,3 +264,5 @@ build_device()
 # ── To save a render to disk, uncomment these lines: ──────────────────────────
 # bpy.context.scene.render.filepath = "/path/to/output/my_figure.png"
 # bpy.ops.render.render(write_still=True)
+
+# or simply press F12 and save.
